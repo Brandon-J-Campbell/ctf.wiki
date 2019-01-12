@@ -153,3 +153,61 @@ Looking at the code it looks like the program compares the input string to some 
 So I take the first key value "S" subtract the first cipher value "'" and add 55. So looking at http://www.asciitable.com/ I verified that "S" (83) - "'" (39) + 55 = 99 or "c". Knowing all the flags start with "cm19-" I know I'm on the right track. I modified the class to output localStringBuffer after the loop that generates it and there's the flag:
 
 <pre>cm19-java-c0ff-eeba-be98</pre>
+
+## Challenge 5 - Krafty Kat - Hard
+
+### Description
+<pre>Krafty Kat implemented an RSA encryption. Can you spot a weakness, and decrypt the flag?</pre>
+
+Attached files: https://github.com/Brandon-J-Campbell/ctf/blob/master/flag.enc and https://github.com/Brandon-J-Campbell/ctf/blob/master/key.pem
+
+### Hint
+<pre>Perhaps this guy (https://en.wikipedia.org/wiki/Euclid) can help you?</pre>
+
+Sigh. Ok first hard one. So we know it's RSA encryption. We get the encoded text in flag.enc and a public key in key.pem. We also know it's weak. I'll confess I needed help with this one. I researched the way RSA public keys can be reverse engineered if you can get the factors. I figured out that the modulus was this in decimal format:
+
+<pre>258536048570605626988915097172641057803353415992887757589736645808726151727194085610744190012322229640908553929414833022731988789391928353742297595957524280335918484224592037842886381777837922164216258913020883767452162759055614423529478656392491416399318604362756647059576165428708885769576577464120568116338612287783043168328279883802253392551292712278925133675758884573430117126518137049529478694956180472120065649305066144792948879520988172974401270565515875720597321219813209954571652637983550511681618170361995093036165713586725018263017699754932627926751512891645482818654590419836934782173099306176053375927411</pre>
+
+I plugged that number info into http://factordb.com/index.php only to discover that the number is a prime. From this point you just need to create the private key and decode the text which is admittedly not something I knew how to do. Ended up getting directed to this Java class which was posted to https://github.com/Ganapati/RsaCtfTool by someone who was doing this challenge. 
+
+<pre><code>import javax.crypto.BadPaddingException;
+import javax.crypto.Cipher;
+import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.NoSuchPaddingException;
+import java.io.File;
+import java.io.IOException;
+import java.math.BigInteger;
+import java.nio.file.Files;
+import java.security.InvalidKeyException;
+import java.security.KeyFactory;
+import java.security.NoSuchAlgorithmException;
+import java.security.PrivateKey;
+import java.security.spec.InvalidKeySpecException;
+import java.security.spec.RSAPrivateKeySpec;
+
+public class Main {
+
+    public static void main(String[] args) throws NoSuchAlgorithmException, NoSuchPaddingException, InvalidKeySpecException, InvalidKeyException, IOException, BadPaddingException, IllegalBlockSizeException {
+        // get modulus and exponent via openssl rsa -in key.pem -pubin -noout -text
+        BigInteger n = new BigInteger("258536048570605626988915097172641057803353415992887757589736645808726151727194085610744190012322229640908553929414833022731988789391928353742297595957524280335918484224592037842886381777837922164216258913020883767452162759055614423529478656392491416399318604362756647059576165428708885769576577464120568116338612287783043168328279883802253392551292712278925133675758884573430117126518137049529478694956180472120065649305066144792948879520988172974401270565515875720597321219813209954571652637983550511681618170361995093036165713586725018263017699754932627926751512891645482818654590419836934782173099306176053375927411");
+        BigInteger e = new BigInteger("65537");
+        BigInteger d = e.modInverse(n.subtract(new BigInteger("1")));
+
+        RSAPrivateKeySpec spec = new RSAPrivateKeySpec(n, d);
+        PrivateKey key = KeyFactory.getInstance("RSA").generatePrivate(spec);
+
+        Cipher cipher = Cipher.getInstance("RSA/ECB/NoPadding");
+        cipher.init(Cipher.DECRYPT_MODE, key);
+
+        byte[] cipherText = Files.readAllBytes(new File("flag.enc").toPath());
+        byte[] clearText = cipher.doFinal(cipherText);
+
+        System.out.println(new String(clearText));
+    }
+}</code></pre>
+
+At least I know how to generate a private key from a given n and d now. Anyway run our encoded flag through the decoder and there you go.
+
+<pre>cm19-rRRr-SSSs-AaaA-f41l</pre>
+
+* NOTE: The RsaCtfTool was updated a couple of days later to solve this when the modulus is prime.
