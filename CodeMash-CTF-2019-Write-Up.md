@@ -1,3 +1,9 @@
+The CodeMash conference is held in January in tropical Sandusky, Ohio at the Kalahari Resort and Convention Center. It's geared toward developers but there has been a concerted effort the last few years to focus some on secure coding practices.
+
+I have a developer background and had never even heard of CTF competitions until a couple of years ago. While that CTF focused on exploiting actual vulnerabilities the last 2 years have been a little more problem solving/developer focused making it more accessible to attendees of the conference. I am not a security professional nor very experienced with CTF competitions but I do love a good puzzle competition so I've been participating each year. 
+
+So armed with my developer background and Duck Duck Go I foraged headlong into the challenges. A new challenge dropped at 6pm each day starting on December 27th.
+
 ## Challenge 1 - ASCII Art - Easy
 
 ### Description
@@ -102,3 +108,48 @@ Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! 
 Again I'm lazy so I found someone who's already written an Ook interpreter in Python (http://kade-robertson.github.io/pythook forked here for Python 3 https://github.com/Brandon-J-Campbell/pythook) and run my input through it and there's the flag:
 
 <pre>cm19-es0c-odeI-sfuN-c0de</pre>
+
+## Challenge 4 - Espresso - Medium
+
+### Description
+<pre>Espresso. What else?</pre>
+
+Attached file: https://github.com/Brandon-J-Campbell/ctf/blob/master/Espresso.class
+
+### Hint
+<pre>Peek into the .class file, and find out what it is doing.</pre>
+
+Looks like we're diving into Java. Having some experience with Java I know that this likely is going to require us to decompile the class. I head over to http://www.javadecompilers.com/ and upload the file.
+
+<pre><code>package com.hackinglab.ctf;
+import java.io.PrintStream;
+
+public class Espresso { public Espresso() {} private static String key = "Stringab";
+  private static String cipher = "'>xgx47#)~Fp?8k4%IHsC9_a";
+  
+  public static void main(String[] paramArrayOfString) {
+    if (paramArrayOfString.length != 1) {
+      System.out.println("You must enter the flag.");
+      System.exit(-1);
+    }
+    String str = paramArrayOfString[0];
+    System.out.println(str);
+    StringBuffer localStringBuffer = new StringBuffer();
+    for (int i = 0; i < cipher.length(); i++) {
+      localStringBuffer.append((char)(key.charAt(i % key.length()) - cipher.charAt(i) + 55));
+    }
+    if (localStringBuffer.toString().equals(str)) {
+      System.out.println("Flag correct, well done!");
+    } else {
+      System.out.println("Dude, that's wrong!");
+    }
+  }
+}</code></pre>
+
+Looking at the code it looks like the program compares the input string to some kind of cipher text to validate the flag. This one is easy enough to reverse engineer as the cipher text "'>xgx47#)~Fp?8k4%IHsC9_a" is the flag and "Stringab" is used to decode it. The key line here being:
+
+<pre><code>localStringBuffer.append((char)(key.charAt(i % key.length()) - cipher.charAt(i) + 55));</code></pre>
+
+So I take the first key value "S" subtract the first cipher value "'" and add 55. So looking at http://www.asciitable.com/ I verified that "S" (83) - "'" (39) + 55 = 99 or "c". Knowing all the flags start with "cm19-" I know I'm on the right track. I modified the class to output localStringBuffer after the loop that generates it and there's the flag:
+
+<pre>cm19-java-c0ff-eeba-be98</pre>
