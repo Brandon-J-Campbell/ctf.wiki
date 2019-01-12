@@ -211,3 +211,17 @@ At least I know how to generate a private key from a given n and d now. Anyway r
 <pre>cm19-rRRr-SSSs-AaaA-f41l</pre>
 
 * NOTE: The RsaCtfTool was updated a couple of days later to solve this when the modulus is prime.
+
+## Challenge 6 - Dot Nutcracker - Medium
+
+### Description
+<pre>Can you crack this nut? Find the right password and make the binary reveal the flag!
+
+Attached file: https://github.com/Brandon-J-Campbell/ctf/blob/master/Cracker.exe</pre>
+
+### Hint
+<pre>If you think you have the right password, but the binary crashes, something small is missing. Take a closer look!</pre>
+
+This one is a Windows executable and I don't have a Windows VM setup. I tried cracking it with Mono but wasn't getting anywhere. I could run the binary which asked for a password to reveal the flag but that was as far as I got. So I set up a VM. Installed Visual Studio Community Edition and the ILSpy extension which decompiled the binary. Once I had the code I was able to get the password "acrackeradaykeepsthedoctoraway" but that crashed the program. There was a trick in the code that the actual password to reveal the flag was "acrackeradaykeepsthedoctorawa" without that last "y". Entering that as the password resulted in the flag:
+
+<pre>cm19-NuSS-kn4c-kker-GamE</pre>
