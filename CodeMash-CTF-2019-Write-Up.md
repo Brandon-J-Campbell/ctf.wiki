@@ -215,9 +215,9 @@ At least I know how to generate a private key from a given n and d now. Anyway r
 ## Challenge 6 - Dot Nutcracker - Medium
 
 ### Description
-<pre>Can you crack this nut? Find the right password and make the binary reveal the flag!
+<pre>Can you crack this nut? Find the right password and make the binary reveal the flag!</pre>
 
-Attached file: https://github.com/Brandon-J-Campbell/ctf/blob/master/Cracker.exe</pre>
+Attached file: https://github.com/Brandon-J-Campbell/ctf/blob/master/Cracker.exe
 
 ### Hint
 <pre>If you think you have the right password, but the binary crashes, something small is missing. Take a closer look!</pre>
@@ -225,3 +225,26 @@ Attached file: https://github.com/Brandon-J-Campbell/ctf/blob/master/Cracker.exe
 This one is a Windows executable and I don't have a Windows VM setup. I tried cracking it with Mono but wasn't getting anywhere. I could run the binary which asked for a password to reveal the flag but that was as far as I got. So I set up a VM. Installed Visual Studio Community Edition and the ILSpy extension which decompiled the binary. Once I had the code I was able to get the password "acrackeradaykeepsthedoctoraway" but that crashed the program. There was a trick in the code that the actual password to reveal the flag was "acrackeradaykeepsthedoctorawa" without that last "y". Entering that as the password resulted in the flag:
 
 <pre>cm19-NuSS-kn4c-kker-GamE</pre>
+
+## Challenge 7 - Capture the Falg - Easy
+
+### Description
+<pre>This falg is easy to catch, isn't it?
+
+criSdmetio1AUdW9dP3n----</pre>
+
+### Hint
+<pre>fa
+lg</pre>
+
+Excited for an Easy one after the last couple. Not sure if there's a name for this but it was obvious that the cm19- which starts the flag were characters 1, 6, 11, 16, and 21. If we stack the characters 5 on a row we get:
+
+<pre>criSd
+metio
+1AUdW
+9dP3n
+----</pre>
+
+Reading down the columns we get the flag:
+
+<pre>cm19-reAd-itUP-Sid3-doWn</pre>
