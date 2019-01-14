@@ -248,3 +248,25 @@ metio
 Reading down the columns we get the flag:
 
 <pre>cm19-reAd-itUP-Sid3-doWn</pre>
+
+## Challenge 8 - Ghost Text - Hard
+
+### Description
+<pre>Ghost text is ... invisible!</pre>
+
+Attached file: https://github.com/Brandon-J-Campbell/ctf/blob/master/ghost_text.txt
+
+### Hint
+<pre>AA_AAA_ = 01001</pre>
+
+Initially opening this file in a browser didn't really help much:
+
+<pre>​In​ ​folk​l​or​e​, ​a​ g​hos​t​ is ​the​ ​s​oul​ or​ s​p​ir​it​ ​o​f a​ dea​d​ pe​r​son​ ​or​ ani​m​al ​that ​ca​n​ a​pp​e​ar t​o t​h​e​ l​ivin​g​.​ I​n​ ​gh​o​st​l​o​re, ​gh​o​st​ d​e​s​cr​ipti​o​ns​ vary​ ​wid​el​y,​ from​ ​inv​is​i​bl​e ​pre​sence​s to l​if​el​ike​ vi​si​ons​.​</pre>
+
+After opening it in vim though I was on to something:
+
+![](https://github.com/Brandon-J-Campbell/ctf/blob/master/GhostTextVim.png)
+
+The hint clued me in pretty quick that we needed to convert the text between the `<200b>` (invisible spaces) to the binary code represented in the hint. After doing that I realized the resulting binary was 24 bytes long and precisely the length of the flag. Quick conversion to ASCII codes and we get the flag:
+
+<pre>cm19-r34d-btwn-theC-HARS</pre>
