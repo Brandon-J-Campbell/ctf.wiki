@@ -270,3 +270,22 @@ After opening it in vim though I was on to something:
 The hint clued me in pretty quick that we needed to convert the text between the `<200b>` (invisible spaces) to the binary code represented in the hint. After doing that I realized the resulting binary was 24 bytes long and precisely the length of the flag. Quick conversion to ASCII codes and we get the flag:
 
 <pre>cm19-r34d-btwn-theC-HARS</pre>
+
+## Challenge 9 - The Parrot - Hard
+
+### Description
+<pre>Can you find the hidden parrot?</pre>
+
+Attached file: https://github.com/Brandon-J-Campbell/ctf/blob/master/parrot.pdf
+
+### Hint
+<pre>Opening the file with a tool other than a PDF viewer, could be helpful.</pre>
+
+Opening the file reveals it to be password protected. First thing I did was open the file in a hex editor and examined it. It admittedly took me too long to spot the clue:
+
+<pre><< /Title this is not the flag >>
+<< /Authors: charlie romeo alfa charlie kilo echo romeo >></pre>
+
+I realized that the Authors tag was using the NATO phonetic alphabet (https://en.wikipedia.org/wiki/NATO_phonetic_alphabet). The password was "cracker". I used pdftk to remove the password protection since viewing the PDF file in a normal viewer didn't reveal anything. I ran the file through an image extractor and found the flag embedded in a hidden image.
+
+<pre>cm19-p0ll-ywan-acr4-Cker</pre>
