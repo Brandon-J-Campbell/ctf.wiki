@@ -289,3 +289,20 @@ Opening the file reveals it to be password protected. First thing I did was open
 I realized that the Authors tag was using the NATO phonetic alphabet (https://en.wikipedia.org/wiki/NATO_phonetic_alphabet). The password was "cracker". I used pdftk to remove the password protection since viewing the PDF file in a normal viewer didn't reveal anything. I ran the file through an image extractor and found the flag embedded in a hidden image.
 
 <pre>cm19-p0ll-ywan-acr4-Cker</pre>
+
+## Challenge 10 - Unicorn! - Easy
+
+### Description
+<pre>Ain't a CTF without a unicorn!</pre>
+
+Attached file: https://github.com/Brandon-J-Campbell/ctf/blob/master/unicorn.svg
+
+### Hint
+<pre>Open the file with an appropriate editor.</pre>
+
+This one is easy enough. The SVG file has 2 layer. Get rid of the top layer and you get:
+
+![Alt text](https://github.com/Brandon-J-Campbell/ctf/blob/master/unicorn-layer.svg?sanitize=true)
+<img src="https://github.com/Brandon-J-Campbell/ctf/blob/master/unicorn-layer.svg?sanitize=true">
+
+<pre>cm19-V3ct-ors4-FLaG-FUN!</pre>
