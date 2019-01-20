@@ -302,7 +302,59 @@ Attached file: https://github.com/Brandon-J-Campbell/ctf/blob/master/unicorn.svg
 
 This one is easy enough. The SVG file has 2 layer. Get rid of the top layer and you get:
 
-![Alt text](https://github.com/Brandon-J-Campbell/ctf/blob/master/unicorn-layer.svg?sanitize=true)
 <img src="https://github.com/Brandon-J-Campbell/ctf/blob/master/unicorn-layer.svg?sanitize=true">
 
 <pre>cm19-V3ct-ors4-FLaG-FUN!</pre>
+
+## Challenge 11 - Danger Zone - Medium
+
+### Description
+<pre>Can you enter the danger.zone, and find the flag?
+
+Service listening on:
+
+whale.hacking-lab.com:5553
+
+Note: this is NOT about the web site danger.zone!</pre>
+
+### Hint
+<pre>Find out what service is listening on the port. nmap could be helpful for this kind of fingerprinting.</pre>
+
+NMAP it is. I run:
+
+<pre>nmap -p 5553 -A -T4 whale.hacking-lab.com</pre>
+
+<pre>Starting Nmap 7.70 ( https://nmap.org ) at 2019-01-20 13:55 EST
+Nmap scan report for whale.hacking-lab.com (80.74.140.188)
+Host is up (0.21s latency).
+rDNS record for 80.74.140.188: urb80-74-140-188.ch-meta.net
+
+PORT     STATE SERVICE VERSION
+5553/tcp open  domain  ISC BIND 9.9.5 (Debian Linux 8.0 (Jessie))
+| dns-nsid: 
+|_  bind.version: 9.9.5-9+deb8u16-Debian
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 43.97 seconds</pre>
+
+Ok so some research tells me that we have a DNS lookup service running at that location. I tried various things with nslookup but wasn't getting anywhere. I learn of a different DNS tool called "dig". After learning how to direct DNS lookups to a specific server I ran the following:
+
+<pre>dig @whale.hacking-lab.com -p 5553 danger.zone -t AXFR</pre>
+
+<pre>; <<>> DiG 9.10.6 <<>> @whale.hacking-lab.com -p 5553 danger.zone -t AXFR
+; (1 server found)
+;; global options: +cmd
+danger.zone.		604800	IN	SOA	danger.zone. admin.danger.zone.danger.zone. 2 604800 86400 2419200 604800
+danger.zone.		604800	IN	NS	ns.danger.zone.
+cm19-d4ng-rwil-lrob-Insn.danger.zone. 604800 IN	A 10.0.13.37
+ns.danger.zone.		604800	IN	A	10.0.0.2
+danger.zone.		604800	IN	SOA	danger.zone. admin.danger.zone.danger.zone. 2 604800 86400 2419200 604800
+;; Query time: 424 msec
+;; SERVER: 80.74.140.188#5553(80.74.140.188)
+;; WHEN: Sun Jan 20 14:00:47 EST 2019
+;; XFR size: 5 records (messages 1, bytes 193)</pre>
+
+The flag is in the results.
+
+<pre>cm19-d4ng-rwil-lrob-Insn</pre>
